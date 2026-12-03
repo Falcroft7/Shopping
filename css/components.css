@@ -8,8 +8,8 @@ input, select {
     font-size: 0.95rem;
     font-weight: 500;
     transition: all 0.3s ease;
-    flex: 1;
     min-width: 150px;
+    width: 100%;
 }
 
 input:focus, select:focus {
@@ -20,7 +20,94 @@ input:focus, select:focus {
     outline: none;
 }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(59, 130, 246, 0.55);
+    outline-offset: 3px;
+}
+
 #search { flex: 2; }
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 150px;
+    gap: 6px;
+}
+
+.filter-field label {
+    color: var(--text-main);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.last-checked {
+    margin: 8px 0 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+.search-field {
+    flex: 2 1 220px;
+}
+
+.search-control {
+    position: relative;
+}
+
+.search-control input {
+    padding-right: 46px;
+}
+
+.clear-search {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    width: 34px;
+    height: 34px;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.35rem;
+}
+
+.clear-search:hover {
+    background: #e2e8f0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.reset-btn,
+.retry-btn {
+    min-height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--text-main);
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+    padding: 10px 16px;
+}
+
+.reset-btn:hover,
+.retry-btn:hover {
+    background: #334155;
+}
+
+.retry-btn {
+    display: block;
+    margin: 0 auto 40px;
+    background: var(--accent);
+}
 
 /* --- Carte Produit --- */
 .skeleton-item {
@@ -41,6 +128,23 @@ input:focus, select:focus {
     transition: all 0.2s ease;
     animation: fadeSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     opacity: 0;
+}
+
+.wish-item:nth-child(2n) {
+    animation-delay: 0.05s;
+}
+
+.wish-item:nth-child(3n) {
+    animation-delay: 0.1s;
+}
+
+.empty-state {
+    margin: 20px 0;
+    padding: 30px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    color: var(--text-muted);
+    text-align: center;
 }
 
 .wish-item:hover {
@@ -125,6 +229,11 @@ input:focus, select:focus {
 .special-store {
     border-left: 5px solid var(--warning-border) !important;
     background-color: #fffbeb !important;
+}
+
+.has-comment {
+    border-left: 5px solid var(--warning-border) !important;
+    background-color: #fffbeb;
 }
 
 .shipping-warning {

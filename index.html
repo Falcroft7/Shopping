@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Wishlist personnelle avec recherche, filtres et classement par prix.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <title>Ma Wishlist</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -14,32 +14,52 @@
         <header class="header-section">
             <div class="header-overlay"></div> <div class="header-content">
                 <h1>Mes Envies</h1>
-                <p>Ma liste de souhaits personnelle</p>
+                <p id="last-checked" class="last-checked" aria-live="polite"></p>
             </div>
         </header>
 
         <nav class="filters-bar">
-            <input type="text" id="search" placeholder="Rechercher un produit...">
-            <input type="number" id="priceMax" placeholder="Prix Max €">
-            <select id="storeFilter">
-                <option value="">Tous les magasins</option>
-            </select>
-            <select id="sortPrice">
-                <option value="">Trier par prix</option>
-                <option value="asc">Prix : Croissant</option>
-                <option value="desc">Prix : Décroissant</option>
-            </select>
+            <div class="filter-field search-field">
+                <label for="search">Rechercher</label>
+                <div class="search-control">
+                    <input type="search" id="search" placeholder="Rechercher un produit..." autocomplete="off">
+                    <button type="button" id="clearSearch" class="clear-search" aria-label="Effacer la recherche" hidden>&times;</button>
+                </div>
+            </div>
+            <div class="filter-field">
+                <label for="priceMax">Prix maximum</label>
+                <input type="number" id="priceMax" placeholder="Prix max €" min="0" step="0.01">
+            </div>
+            <div class="filter-field">
+                <label for="storeFilter">Magasin</label>
+                <select id="storeFilter">
+                    <option value="">Tous les magasins</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <label for="sortPrice">Tri</label>
+                <select id="sortPrice">
+                    <option value="">Position d'origine</option>
+                    <option value="asc">Prix : croissant</option>
+                    <option value="desc">Prix : décroissant</option>
+                    <option value="name">Nom : A-Z</option>
+                    <option value="store">Magasin : A-Z</option>
+                </select>
+            </div>
+            <button type="button" id="resetFilters" class="reset-btn">Réinitialiser</button>
         </nav>
 
-        <div id="results-counter">Chargement...</div>
+        <div id="results-counter" role="status" aria-live="polite">Chargement...</div>
 
-        <main id="wishlist-grid" class="grid-container">
+        <main id="wishlist-grid" class="grid-container" aria-busy="true">
             <div class="skeleton-item"></div>
             <div class="skeleton-item"></div>
             <div class="skeleton-item"></div>
         </main>
+        <button type="button" id="retryLoad" class="retry-btn" hidden>Réessayer</button>
     </div>
     
+    <script src="js/data.js"></script>
     <script src="js/config.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/filters.js"></script>
