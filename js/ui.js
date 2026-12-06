@@ -27,7 +27,7 @@ function render(data) {
         const productUrl = WishlistData.safeUrl(item.Lien);
         const imageUrl = WishlistData.safeImageSource(item.Image);
         const article = document.createElement('article');
-        article.className = `wish-item glass${isSpecial ? ' special-store' : ''}${hasComment ? ' has-comment' : ''}`;
+        article.className = `wish-item glass${isSpecial ? ' special-store' : ''}${hasComment ? ' has-comment' : ''}${productUrl ? '' : ' no-product-link'}`;
 
         const mainRow = document.createElement('div');
         mainRow.className = 'item-main-row';

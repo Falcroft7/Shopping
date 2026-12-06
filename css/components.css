@@ -236,6 +236,10 @@ select:focus-visible {
     background-color: #fffbeb;
 }
 
+.no-product-link {
+    border-left: 5px solid var(--warning-border) !important;
+}
+
 .shipping-warning {
     display: inline-block;
     font-size: 0.75rem;
