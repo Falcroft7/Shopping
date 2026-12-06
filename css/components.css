@@ -238,6 +238,7 @@ select:focus-visible {
 
 .no-product-link {
     border-left: 5px solid var(--warning-border) !important;
+    background-color: #fffbeb;
 }
 
 .shipping-warning {
